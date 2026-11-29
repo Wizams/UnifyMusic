@@ -25,9 +25,12 @@ public abstract class Artista implements Ricercabile {
     }
 
     //Metodo astratto
+
     public abstract String getDescrizione();
 
+
     //Getter e Setter
+
     public List<Album> getDiscografia(){
         return Collections.unmodifiableList(discografia);
     }
@@ -64,18 +67,26 @@ public abstract class Artista implements Ricercabile {
         this.genere = genere;
     }
 
+
     //Metodi per aggiungere e rimuovere un album dalla discografia
+
     public void aggiungiAlbum(Album album){
         if (album != null && !discografia.contains(album)) {
             discografia.add(album);
+            album.setArtista(this);
         }
     }
 
     public void rimuoviAlbum(Album album){
-        discografia.remove(album);
+        if (album != null && discografia.contains(album)) {
+            discografia.remove(album);
+            album.setArtista(null);
+        }
     }
 
+
     // Metodi di Ricercabile
+
     @Override
     public String getId(){
         return this.id;
@@ -89,7 +100,9 @@ public abstract class Artista implements Ricercabile {
         return (nome + " " + bio + " " + gen).trim();
     }
 
+
     //Metodi di Object
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
