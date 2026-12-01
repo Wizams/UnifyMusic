@@ -4,9 +4,7 @@ import it.univaq.disim.lpo.unifymusic.exception.BranoNonTrovatoException;
 import it.univaq.disim.lpo.unifymusic.exception.DuplicateException;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 public class Playlist implements Riproducibile {
 
