@@ -31,6 +31,9 @@ public abstract class Utente {
         this.dataNascita = dataNascita;
     }
 
+    protected Utente() {
+    }
+
     public String getId() {
         return id;
     }
